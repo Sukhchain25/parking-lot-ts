@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = "postgresql://sukhchain:1234@localhost:5432/parking_lot"
+}
+
+model User {
+  id        String    @id @default(cuid())
+  name      String
+  password  String
+  email     String    @unique
+  bookings  Booking[]
+  createdAt DateTime  @default(now())
+}
+
+model ParkingLot {
+  id        String        @id @default(cuid())
+  name      String
+  location  String
+  slots     ParkingSlot[]
+  createdAt DateTime      @default(now())
+}
+
+model ParkingSlot {
+  id        String     @id @default(cuid())
+  lot       ParkingLot @relation(fields: [lotId], references: [id])
+  lotId     String
+  size      SlotSize
+  status    SlotStatus @default(AVAILABLE)
+  bookings  Booking[]
+  createdAt DateTime   @default(now())
+  // optional version for optimistic concurrency
+  version   Int        @default(1)
+}
+
+model Booking {
+  id        String      @id @default(cuid())
+  user      User        @relation(fields: [userId], references: [id])
+  userId    String
+  slot      ParkingSlot @relation(fields: [slotId], references: [id])
+  slotId    String
+  startTime DateTime
+  endTime   DateTime
+  createdAt DateTime    @default(now())
+}
+
+enum SlotSize {
+  SMALL
+  MEDIUM
+  LARGE
+}
+
+enum SlotStatus {
+  AVAILABLE
+  RESERVED
+  OCCUPIED
+}
