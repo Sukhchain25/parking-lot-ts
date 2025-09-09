@@ -12,3 +12,10 @@ export interface JwtPayload {
   id: string;
   email: string;
 }
+
+export interface BookingInput {
+  userId: string;
+  slotId: string;
+  startTime: Date;
+  endTime: Date;
+}

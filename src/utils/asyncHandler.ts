@@ -5,7 +5,7 @@ type AsyncHandler = (
   req: Request,
   res: Response,
   next: NextFunction
-) => Promise<void>;
+) => Promise<void | Response<any>>;
 
 export const asyncHandler = (fn: AsyncHandler) => {
   return (req: Request, res: Response, next: NextFunction): void => {
